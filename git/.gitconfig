@@ -62,6 +62,7 @@ pager = delta
 excludesfile = ~/.gitignore
 autocrlf = input
 longpaths = true
+editor = zed --wait
 
 [push]
 default = upstream
@@ -73,8 +74,8 @@ rebase = true
 tool = default-difftool
 
 [filter "lfs"]
-clean = git-lfs clean %f
-smudge = git-lfs smudge %f
+clean = git-lfs clean -- %f
+smudge = git-lfs smudge -- %f
 required = true
 process = git-lfs filter-process
 
@@ -92,3 +93,6 @@ defaultBranch = main
 
 [branch]
 autosetuprebase = always
+
+[sequence]
+editor = zed --wait

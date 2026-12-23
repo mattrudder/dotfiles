@@ -22,15 +22,15 @@ if (Get-Command 'mise' -ErrorAction SilentlyContinue) {
 }
 
 # Get an array of currently installed extensions
-$vs_ext = code --list-extensions
-$vs_ext = $vs_ext -split '`r`n'
-
-foreach ($line in Get-Content $PSScriptRoot\vsix) {
-    if (-not ($vs_ext -contains $line)) {
-        Write-Output "installing vscode extension $line..."
-        code --force --install-extension $line > $null
-    }
-}
+# $vs_ext = code --list-extensions
+# $vs_ext = $vs_ext -split '`r`n'
+#
+# foreach ($line in Get-Content $PSScriptRoot\vsix) {
+#     if (-not ($vs_ext -contains $line)) {
+#         Write-Output "installing vscode extension $line..."
+#         code --force --install-extension $line > $null
+#     }
+# }
 
 # Install dependencies from cargo-deps
 # TODO: consider upgrading this to cargo-binstall

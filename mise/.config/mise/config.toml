@@ -7,15 +7,20 @@ go = "latest"
 jq = "latest"
 node = "latest"
 python = "latest"
-rust = "latest"
+rust = "stable"
 starship = "latest"
 uv = "latest"
-zig = "master"
+zig = "0.17.0"
 zoxide = "latest"
+zls = "0.17.0"
 
 [settings]
 experimental = true
 idiomatic_version_file_enable_tools = ["rust"]
+minimum_release_age = "0"
+
+[settings.github]
+credential_command = "gh auth token --user mattrudder"
 
 [tool_alias]
 

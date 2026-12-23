@@ -14,13 +14,13 @@
 					"Id": "Microsoft.PowerShell"
 				},
 				{
-					"Id": "Microsoft.VisualStudioCode"
+					"Id": "ZedIndustries.Zed"
 				},
 				{
 					"Id": "Microsoft.VisualStudio.Locator"
 				},
 				{
-					"Id": "Microsoft.VisualStudio.2026.Community"
+					"Id": "Microsoft.VisualStudio.Community"
 				},
 				{
 					"Id": "JetBrains.Toolbox"
