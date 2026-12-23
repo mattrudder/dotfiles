@@ -53,6 +53,15 @@ else {
     Write-Output "module DockerCompletion already installed"
 }
 
+# The display-mac / display-pc scripts in the displays package need it.
+if (-not (Get-Module -ListAvailable -Name DisplayConfig)) {
+    Write-Output "installing latest DisplayConfig module..."
+    Install-Module -Name DisplayConfig -Confirm:$False -Force -Scope CurrentUser | Out-Null
+}
+else {
+    Write-Output "module DisplayConfig already installed"
+}
+
 # pwsh module generation
 New-Item -ItemType Directory -Path $PSScriptRoot\modules -Force | Out-Null
 
@@ -68,13 +77,13 @@ rstow -s $PSScriptRoot/../git -t $HOME
 rstow -s $PSScriptRoot/../bin -t $HOME
 rstow -s $PSScriptRoot/../wezterm -t $HOME
 rstow -s $PSScriptRoot/../starship -t $HOME
-rstow -s $PSScriptRoot/../tools -t $HOME
 rstow -s $PSScriptRoot/../nvim -t $Env:LOCALAPPDATA
 rstow -s $PSScriptRoot/../alacritty -t $Env:LOCALAPPDATA
 rstow -s $PSScriptRoot/../mise -t $HOME
 rstow -s $PSScriptRoot/../emacs -t $HOME
 rstow -s $PSScriptRoot/../omnivoice -t $HOME
 rstow -s $PSScriptRoot/../vox -t $HOME
+rstow -s $PSScriptRoot/../displays -t $HOME
 
 # The private half: things that must not be in a public repo. Same layout, same
 # tool. Warns rather than skipping quietly -- without it omnivoice-server has no
